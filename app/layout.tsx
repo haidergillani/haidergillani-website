@@ -25,10 +25,12 @@ const mono = IBM_Plex_Mono({
 });
 
 const siteUrl = "https://haidergillani.com";
-const title = `${profile.name} | AI Engineer at HP`;
+const title = `${profile.name} | ${profile.role} at HP`;
+const portraitUrl = new URL(profile.photo.src, siteUrl).href;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: { google: "KVkXPlM45lJde8Cw-QDIJIGYFEjEBzfx01nnmfVvouI" },
   title: { default: title, template: `%s | ${profile.name}` },
   description: profile.description,
   applicationName: profile.name,
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
     "AI engineer",
     "AI engineer Pakistan",
     "Pakistani AI engineer",
-    "AI Engineering Lead HP",
+    "AI Engineer and Product Lead at HP",
     "HP AI",
     "machine learning engineer",
     "LLM engineer",
@@ -98,6 +100,8 @@ export const viewport: Viewport = {
 
 // Structured data so search engines understand who this page is about.
 const personId = `${siteUrl}/#person`;
+const pageId = `${siteUrl}/#profile`;
+const minerva = { "@type": "CollegeOrUniversity", name: "Minerva University", url: "https://www.minerva.edu/" };
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -108,16 +112,22 @@ const jsonLd = {
       givenName: "Haider",
       familyName: "Gillani",
       url: siteUrl,
-      image: `${siteUrl}${profile.photo.src}`,
+      mainEntityOfPage: { "@id": pageId },
+      image: portraitUrl,
       description: profile.description,
-      jobTitle: "AI Engineering Lead",
+      jobTitle: profile.role,
       email: `mailto:${profile.email}`,
       nationality: { "@type": "Country", name: "Pakistan" },
       worksFor: { "@type": "Organization", name: "HP Inc.", url: "https://www.hp.com" },
-      alumniOf: education.map((e) => ({
-        "@type": e.orgId === "minerva" ? "CollegeOrUniversity" : "EducationalOrganization",
-        name: e.school,
-      })),
+      alumniOf: education.map((e) =>
+        e.orgId === "minerva" ? minerva : { "@type": "EducationalOrganization", name: e.school }
+      ),
+      subjectOf: {
+        "@type": "Article",
+        headline: profile.minervaInterview.title,
+        url: profile.minervaInterview.url,
+        publisher: minerva,
+      },
       award: recognition.map((r) => r.what),
       knowsAbout: [
         "Artificial intelligence",
@@ -130,7 +140,7 @@ const jsonLd = {
         "WebRTC",
         "MLOps",
       ],
-      sameAs: [profile.links.linkedin, profile.links.github],
+      sameAs: [profile.links.linkedin, profile.links.github, profile.links.instagram],
     },
     {
       "@type": "Organization",
@@ -148,10 +158,20 @@ const jsonLd = {
     },
     {
       "@type": "ProfilePage",
-      "@id": `${siteUrl}/#profile`,
+      "@id": pageId,
       url: siteUrl,
       name: title,
+      description: profile.description,
       mainEntity: { "@id": personId },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        contentUrl: portraitUrl,
+        url: portraitUrl,
+        width: profile.photo.width,
+        height: profile.photo.height,
+        caption: profile.photo.alt,
+        about: { "@id": personId },
+      },
       isPartOf: { "@id": `${siteUrl}/#website` },
     },
   ],
@@ -170,7 +190,7 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         {children}
       </body>
