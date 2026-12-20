@@ -6,15 +6,15 @@
 
 export const profile = {
   name: "Haider Gillani",
-  role: "AI Engineer",
+  role: "AI Engineer & Product Lead",
   now: [
-    { orgId: "hp", label: "AI Engineering Lead, HP" },
+    { orgId: "hp", label: "AI Engineer & Product Lead, HP" },
     { orgId: "miq", label: "Founder, miQ" },
   ] as const,
   intro:
     "I'm an AI engineer from Pakistan. I lead AI engineering for HP's scanning products, and in the hours left over I'm building miQ, which turns the phones already in a room into its microphones. Minerva University kept me moving, to a new city every few months for four years, and in each one I went looking for real work. The map below is where that led.",
   description:
-    "Haider Gillani is an AI engineer from Pakistan, AI Engineering Lead at HP and founder of miQ. A map of where he has lived and built, from San Francisco to Seoul.",
+    "Haider Gillani is an AI engineer and product lead at HP, founder of miQ and a Minerva University graduate. He builds AI tools for printing and scanning.",
   email: "haidergillani@uni.minerva.edu",
   resume: "/Haider-Gillani-Resume.pdf",
   photo: {
@@ -26,6 +26,11 @@ export const profile = {
   links: {
     linkedin: "https://www.linkedin.com/in/haidergillaniii",
     github: "https://github.com/haidergillani",
+    instagram: "https://www.instagram.com/haidergillaniii/",
+  },
+  minervaInterview: {
+    title: "A Conversation with Class of 2025 Alum Haider Gillani",
+    url: "https://www.minerva.edu/blog/a-conversation-with-minerva-class-of-2025-alum-haider-gillani/",
   },
 };
 
@@ -106,7 +111,7 @@ export const roles: Role[] = [
     orgId: "hp",
     org: "HP",
     url: "https://www.hp.com/hp_ai",
-    title: "AI Engineering Lead, HP AI",
+    title: "AI Engineer & Product Lead, HP AI",
     period: "2024 – now",
     place: "Vancouver, WA",
     placeId: "vancouver",
