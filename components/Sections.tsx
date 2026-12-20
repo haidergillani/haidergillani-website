@@ -116,6 +116,95 @@ export function Projects() {
   );
 }
 
+const sessions = [
+  {
+    title: "Responsible Innovation",
+    date: "March 31, 2026",
+    image: "/photos/dosti-responsible-innovation.jpg",
+    height: 1005,
+    alt: "Haider Gillani moderating the panel with Bilal Zuberi and Gaurab Bansal at Stanford",
+    speakers: [
+      ["Bilal Zuberi", "Managing Partner, Red Glass Ventures"],
+      ["Gaurab Bansal", "Executive Director, RIL"],
+    ],
+    recording: profile.dosti.recording,
+  },
+  {
+    title: "Scaling Dosti Beyond Indo-Pak",
+    date: "April 1, 2026",
+    image: "/photos/dosti-scaling.jpg",
+    height: 1199,
+    alt: "Haider Gillani in conversation with Sumaiya Balbale at Stanford",
+    speakers: [["Sumaiya Balbale", "Former Sequoia COO"]],
+    agenda: profile.dosti.agenda + "#:~:text=Scaling%20Dosti%20Beyond,by%20Haider%20Gillani",
+    recording: "https://www.youtube.com/watch?v=xrlT1ovdz9I",
+  },
+];
+
+function Speaking() {
+  return (
+    <section id="dosti" className="scroll-mt-20 md:col-span-2 md:mt-16">
+      <SectionHead title="Speaking" aside="Stanford University" />
+      <p className="mt-5 text-[16px] leading-relaxed text-ink-muted">
+        As part of the{" "}
+        <a
+          href={profile.dosti.team + "#:~:text=Haider%20Gillani,Intern%20%40%20United%20Nations"}
+          className="link text-pine"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {profile.dosti.name} core team
+        </a>
+        , I moderated two conversations at the Stanford Indo-Pak Dosti Conference.
+      </p>
+      <div className="mt-8 grid gap-12 md:grid-cols-2">
+        {sessions.map((session) => (
+          <article key={session.title} className="flex flex-col">
+            <a
+              href={session.agenda ?? session.recording}
+              className="group block"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="border border-ink/20 bg-plate p-1.5 transition-colors group-hover:border-pine">
+                <Image
+                  src={session.image}
+                  width={1800}
+                  height={session.height}
+                  alt={session.alt}
+                  sizes="(min-width: 1152px) 514px, (min-width: 768px) 45vw, 100vw"
+                  className="aspect-video w-full object-cover object-[50%_45%]"
+                />
+              </div>
+              <p className="mt-5 font-mono text-[12px] text-ink-muted">{session.date}</p>
+              <h3 className="mt-2 font-display text-[24px] leading-tight tracking-[-0.01em] group-hover:text-pine lg:text-[28px]">
+                {session.title}
+              </h3>
+            </a>
+            <ul className="mb-4 mt-3 space-y-1 text-[15px] leading-relaxed text-ink-muted">
+              {session.speakers.map(([name, role]) => (
+                <li key={name}>
+                  <span className="font-medium text-ink">{name}</span>, {role}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-pine">
+              {session.agenda && (
+                <a href={session.agenda} className="link" target="_blank" rel="noopener noreferrer">
+                  View April 1 agenda
+                </a>
+              )}
+              <a href={session.recording} className="link" target="_blank" rel="noopener noreferrer">
+                {session.agenda ? "Watch the conversation" : "Watch the panel"} on YouTube
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function Background() {
   return (
     <section className={`${shell} grid gap-20 pt-28 md:grid-cols-2 md:gap-12`}>
@@ -159,29 +248,8 @@ export function Background() {
             </li>
           ))}
         </ul>
-        <section id="dosti" className="mt-10 scroll-mt-16">
-          <SectionHead title="Speaking" aside="March 2026" />
-          <p className="mt-5 font-display text-[18px] leading-snug">
-            Stanford Indo-Pak Dosti Conference
-          </p>
-          <p className="mt-1 text-[15px] leading-relaxed text-ink-muted">
-            As part of the{" "}
-            <a href={profile.dosti.team} className="link" target="_blank" rel="noopener noreferrer">
-              {profile.dosti.name} core team
-            </a>
-            , I moderated “Responsible Innovation,” a conversation about how founders in India
-            and Pakistan can work together.
-          </p>
-          <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-            <a href={profile.dosti.recording} className="link" target="_blank" rel="noopener noreferrer">
-              Watch the panel
-            </a>
-            <a href={profile.dosti.agenda} className="link" target="_blank" rel="noopener noreferrer">
-              Conference agenda
-            </a>
-          </p>
-        </section>
       </div>
+      <Speaking />
     </section>
   );
 }
