@@ -159,6 +159,28 @@ export function Background() {
             </li>
           ))}
         </ul>
+        <section id="dosti" className="mt-10 scroll-mt-16">
+          <SectionHead title="Speaking" aside="March 2026" />
+          <p className="mt-5 font-display text-[18px] leading-snug">
+            Stanford Indo-Pak Dosti Conference
+          </p>
+          <p className="mt-1 text-[15px] leading-relaxed text-ink-muted">
+            As part of the{" "}
+            <a href={profile.dosti.team} className="link" target="_blank" rel="noopener noreferrer">
+              {profile.dosti.name} core team
+            </a>
+            , I moderated “Responsible Innovation,” a conversation about how founders in India
+            and Pakistan can work together.
+          </p>
+          <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+            <a href={profile.dosti.recording} className="link" target="_blank" rel="noopener noreferrer">
+              Watch the panel
+            </a>
+            <a href={profile.dosti.agenda} className="link" target="_blank" rel="noopener noreferrer">
+              Conference agenda
+            </a>
+          </p>
+        </section>
       </div>
     </section>
   );
