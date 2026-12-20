@@ -15,7 +15,7 @@ export const profile = {
     "I'm an AI engineer from Pakistan. I lead AI engineering for HP's scanning products, and in the hours left over I'm building miQ, which turns the phones already in a room into its microphones. Minerva University kept me moving, to a new city every few months for four years, and in each one I went looking for real work. The map below is where that led.",
   description:
     "Haider Gillani is an AI engineer and product lead at HP, founder of miQ and a Minerva University graduate. He builds AI tools for printing and scanning.",
-  email: "haidergillani@uni.minerva.edu",
+  email: "gillanibuilds@gmail.com",
   resume: "/Haider-Gillani-Resume.pdf",
   photo: {
     src: "/photos/speaking.jpg",
@@ -31,6 +31,13 @@ export const profile = {
   minervaInterview: {
     title: "A Conversation with Class of 2025 Alum Haider Gillani",
     url: "https://www.minerva.edu/blog/a-conversation-with-minerva-class-of-2025-alum-haider-gillani/",
+    published: "2025-06-25",
+  },
+  dosti: {
+    name: "Project Dosti",
+    team: "https://www.indopakdosti.org/team",
+    agenda: "https://stanford.indopakdosti.org/agenda",
+    recording: "https://www.youtube.com/watch?v=OW7extQWDWg",
   },
 };
 
