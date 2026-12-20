@@ -109,6 +109,7 @@ export default function Atlas() {
           style={{ aspectRatio: `${MAP_WIDTH} / ${MAP_HEIGHT}` }}
         >
           <svg
+            id="atlas-art"
             viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
             className="absolute inset-0 h-full w-full"
             aria-hidden

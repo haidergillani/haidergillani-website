@@ -1,11 +1,14 @@
+import { Fragment } from "react";
 import {
   education,
   profile,
   projects,
   recognition,
   roles,
+  type Role,
 } from "@/lib/data";
 import Image from "next/image";
+import FestivalMark from "./FestivalMark";
 import OrgLogo from "./OrgLogo";
 
 function SectionHead({ title, aside }: { title: string; aside?: React.ReactNode }) {
@@ -27,58 +30,70 @@ export function Work() {
       <SectionHead title="Work" aside="2021 – now" />
       <ol>
         {roles.map((r) => (
-          <li
-            key={r.id}
-            id={`role-${r.id}`}
-            className="grid scroll-mt-20 gap-4 border-b border-ink/10 py-9 md:grid-cols-[13rem_1fr] md:gap-10 [&:target_h3]:text-pine"
-          >
-            <div className="tabular font-mono text-[12px] leading-5 md:pt-1.5">
-              <p className="text-ink">{r.period}</p>
-              <p className="text-ink-faint">{r.place}</p>
-            </div>
-            <div className="lg:flex lg:items-start lg:gap-12">
-            <div className="max-w-prose">
-              <div className="flex items-center gap-4">
-                <OrgLogo id={r.orgId} size={44} />
-                <div className="min-w-0">
-                  <h3 className="font-display text-[23px] leading-tight transition-colors">
-                    {r.url ? (
-                      <a href={r.url} target="_blank" rel="noopener noreferrer" className="link">
-                        {r.org}
-                      </a>
-                    ) : (
-                      r.org
-                    )}
-                  </h3>
-                  <p className="mt-0.5 text-[15px] text-ink-muted">{r.title}</p>
-                </div>
-              </div>
-              <p className="mt-4 text-[16px] leading-[1.7]">{r.body}</p>
-            </div>
-            {r.photo && (
-              <figure className="mx-auto mt-6 w-full max-w-[16rem] shrink-0 lg:mx-0 lg:mt-1 lg:w-56">
-                <div className="border border-ink/20 bg-plate p-1">
-                  <Image
-                    src={r.photo.src}
-                    width={r.photo.width}
-                    height={r.photo.height}
-                    alt={r.photo.alt}
-                    sizes="16rem"
-                    className="aspect-[3/4] w-full object-cover"
-                  />
-                </div>
-                {r.photo.caption && (
-                  <figcaption className="mt-2 text-center font-mono text-[11px] text-ink-faint">
-                    {r.photo.caption}
-                  </figcaption>
-                )}
-              </figure>
+          <Fragment key={r.id}>
+            <WorkEntry role={r} />
+            {r.id === "un" && (
+              <li className="border-b border-ink/20 py-14">
+                <Speaking />
+              </li>
             )}
-            </div>
-          </li>
+          </Fragment>
         ))}
       </ol>
     </section>
+  );
+}
+
+function WorkEntry({ role: r }: { role: Role }) {
+  return (
+    <li
+      id={`role-${r.id}`}
+      className="grid scroll-mt-20 gap-4 border-b border-ink/10 py-9 md:grid-cols-[13rem_1fr] md:gap-10 [&:target_h3]:text-pine"
+    >
+      <div className="tabular font-mono text-[12px] leading-5 md:pt-1.5">
+        <p className="text-ink">{r.period}</p>
+        <p className="text-ink-faint">{r.place}</p>
+      </div>
+      <div className="lg:flex lg:items-start lg:gap-12">
+        <div className="max-w-prose">
+          <div className="flex items-center gap-4">
+            <OrgLogo id={r.orgId} size={44} />
+            <div className="min-w-0">
+              <h3 className="font-display text-[23px] leading-tight transition-colors">
+                {r.url ? (
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="link">
+                    {r.org}
+                  </a>
+                ) : (
+                  r.org
+                )}
+              </h3>
+              <p className="mt-0.5 text-[15px] text-ink-muted">{r.title}</p>
+            </div>
+          </div>
+          <p className="mt-4 text-[16px] leading-[1.7]">{r.body}</p>
+        </div>
+        {r.photo && (
+          <figure className="mx-auto mt-6 w-full max-w-[16rem] shrink-0 lg:mx-0 lg:mt-1 lg:w-56">
+            <div className="border border-ink/20 bg-plate p-1">
+              <Image
+                src={r.photo.src}
+                width={r.photo.width}
+                height={r.photo.height}
+                alt={r.photo.alt}
+                sizes="16rem"
+                className="aspect-[3/4] w-full object-cover"
+              />
+            </div>
+            {r.photo.caption && (
+              <figcaption className="mt-2 text-center font-mono text-[11px] text-ink-faint">
+                {r.photo.caption}
+              </figcaption>
+            )}
+          </figure>
+        )}
+      </div>
+    </li>
   );
 }
 
@@ -136,14 +151,13 @@ const sessions = [
     height: 1199,
     alt: "Haider Gillani in conversation with Sumaiya Balbale at Stanford",
     speakers: [["Sumaiya Balbale", "Former Sequoia COO"]],
-    agenda: profile.dosti.agenda + "#:~:text=Scaling%20Dosti%20Beyond,by%20Haider%20Gillani",
     recording: "https://www.youtube.com/watch?v=xrlT1ovdz9I",
   },
 ];
 
 function Speaking() {
   return (
-    <section id="dosti" className="scroll-mt-20 md:col-span-2 md:mt-16">
+    <section id="dosti" className="scroll-mt-20">
       <SectionHead title="Speaking" aside="Stanford University" />
       <p className="mt-5 text-[16px] leading-relaxed text-ink-muted">
         As part of the{" "}
@@ -161,7 +175,7 @@ function Speaking() {
         {sessions.map((session) => (
           <article key={session.title} className="flex flex-col">
             <a
-              href={session.agenda ?? session.recording}
+              href={session.recording}
               className="group block"
               target="_blank"
               rel="noopener noreferrer"
@@ -189,13 +203,8 @@ function Speaking() {
               ))}
             </ul>
             <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-pine">
-              {session.agenda && (
-                <a href={session.agenda} className="link" target="_blank" rel="noopener noreferrer">
-                  View April 1 agenda
-                </a>
-              )}
               <a href={session.recording} className="link" target="_blank" rel="noopener noreferrer">
-                {session.agenda ? "Watch the conversation" : "Watch the panel"} on YouTube
+                {session.speakers.length === 1 ? "Watch the conversation" : "Watch the panel"} on YouTube
               </a>
             </div>
           </article>
@@ -249,7 +258,39 @@ export function Background() {
           ))}
         </ul>
       </div>
-      <Speaking />
+    </section>
+  );
+}
+
+export function Acting() {
+  return (
+    <section id="acting" className={`${shell} scroll-mt-16 pt-24`}>
+      <SectionHead title="Acting" aside="San Francisco · 2024" />
+      <figure className="mt-8 grid items-center gap-7 md:grid-cols-[2fr_3fr] md:gap-16">
+        <div className="mx-auto w-full max-w-[22rem] border border-ink/20 bg-plate p-1.5">
+          <div className="relative">
+            <Image
+              src="/photos/24h-film-fest.jpg"
+              width={1054}
+              height={1492}
+              sizes="(min-width: 400px) 338px, 90vw"
+              className="h-auto w-full"
+              alt="Haider Gillani in blue light on the 24H Film Fest poster"
+            />
+            <FestivalMark />
+          </div>
+        </div>
+        <figcaption className="max-w-md">
+          <p className="font-mono text-[12px] text-ink-muted">October 18–19, 2024</p>
+          <h3 className="mt-3 font-display text-[32px] leading-tight tracking-tight sm:text-[42px]">
+            24H Film Fest
+          </h3>
+          <p className="mt-4 text-[17px] leading-relaxed text-ink-muted">
+            We had 24 hours to write, shoot and edit a short film. I was in front of the camera
+            at Minerva’s 24H Film Fest in San Francisco. That’s me on the festival poster.
+          </p>
+        </figcaption>
+      </figure>
     </section>
   );
 }

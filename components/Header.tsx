@@ -6,8 +6,9 @@ import { profile } from "@/lib/data";
 const nav = [
   { href: "#map", label: "Map" },
   { href: "#work", label: "Work" },
-  { href: "#projects", label: "Projects" },
   { href: "#dosti", label: "Speaking" },
+  { href: "#acting", label: "Acting" },
+  { href: "#projects", label: "Projects" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -41,7 +42,7 @@ export default function Header() {
             {profile.name}
           </span>
           <span
-            className={`absolute left-0 hidden whitespace-nowrap font-mono text-[12px] text-ink-muted transition-opacity duration-300 min-[840px]:block ${
+            className={`absolute left-0 hidden whitespace-nowrap font-mono text-[12px] text-ink-muted transition-opacity duration-300 min-[920px]:block ${
               showName ? "opacity-0" : "opacity-100"
             }`}
           >
@@ -54,7 +55,7 @@ export default function Header() {
               key={n.href}
               href={n.href}
               className={`text-ink-muted transition-colors hover:text-ink ${
-                n.href === "#map" || n.href === "#projects" ? "hidden sm:inline" : ""
+                n.href === "#map" || n.href === "#projects" || n.href === "#acting" ? "hidden sm:inline" : ""
               }`}
             >
               {n.label}
