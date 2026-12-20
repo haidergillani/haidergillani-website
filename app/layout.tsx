@@ -119,12 +119,14 @@ const jsonLd = {
       email: `mailto:${profile.email}`,
       nationality: { "@type": "Country", name: "Pakistan" },
       worksFor: { "@type": "Organization", name: "HP Inc.", url: "https://www.hp.com" },
+      memberOf: { "@type": "Organization", name: profile.dosti.name, url: profile.dosti.team },
       alumniOf: education.map((e) =>
         e.orgId === "minerva" ? minerva : { "@type": "EducationalOrganization", name: e.school }
       ),
       subjectOf: {
         "@type": "Article",
         headline: profile.minervaInterview.title,
+        datePublished: profile.minervaInterview.published,
         url: profile.minervaInterview.url,
         publisher: minerva,
       },
@@ -163,6 +165,7 @@ const jsonLd = {
       name: title,
       description: profile.description,
       mainEntity: { "@id": personId },
+      relatedLink: [profile.minervaInterview.url, profile.dosti.team, profile.dosti.agenda, profile.dosti.recording],
       primaryImageOfPage: {
         "@type": "ImageObject",
         contentUrl: portraitUrl,
