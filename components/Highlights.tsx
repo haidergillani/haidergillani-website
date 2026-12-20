@@ -143,6 +143,7 @@ export default function Highlights() {
       }
       if (stage.open) return;
       stage.showModal();
+      stage.scrollTop = 0;
       if (reduced) return;
       try {
         current.current = animateReel(stage);
@@ -209,7 +210,7 @@ export default function Highlights() {
         <svg className={styles.map} viewBox="0 0 1000 467" aria-hidden="true">
           <use href="#atlas-art" width="1000" height="467" />
           <path className={styles.route} pathLength="1"
-            d="M689 163 Q523 -20 286 146 Q231 95 206 159 Q566 405 824 151 Q849 210 822 191"
+            d="M689 163 Q523 41 286 146 Q231 95 206 159 Q566 405 824 151 Q849 210 822 191"
             stroke="#967241" strokeWidth=".9" strokeDasharray="1" fill="none" />
         </svg>
         <div className={styles.name}>Haider Gillani</div>

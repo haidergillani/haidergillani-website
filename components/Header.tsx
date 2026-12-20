@@ -28,14 +28,14 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur-md supports-[backdrop-filter]:bg-paper/75">
-      <div className="mx-auto flex h-14 max-w-plate items-center justify-between gap-2 px-3 min-[400px]:px-4 sm:gap-6 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-plate items-center justify-between gap-2 px-3 min-[400px]:px-4 sm:gap-3 sm:px-6 md:gap-6">
         <a
           href="#top"
           className="relative flex min-w-0 items-center"
           aria-label={`${profile.name}, back to top`}
         >
           <span
-            className={`min-[350px]:whitespace-nowrap font-display text-[14px] min-[430px]:text-[18px] leading-none transition-all duration-300 ${
+            className={`min-[355px]:whitespace-nowrap font-display text-[14px] min-[430px]:text-[18px] leading-none transition-all duration-300 ${
               showName ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"
             }`}
           >
@@ -49,7 +49,7 @@ export default function Header() {
             {profile.now.map((n) => n.label).join("  ·  ")}
           </span>
         </a>
-        <nav aria-label="Sections" className="flex items-center gap-2 text-[12px] min-[400px]:gap-3 min-[400px]:text-[14px] sm:gap-6">
+        <nav aria-label="Sections" className="flex items-center gap-2 text-[12px] min-[400px]:gap-3 min-[400px]:text-[14px] sm:gap-3 md:gap-6">
           {nav.map((n) => (
             <a
               key={n.href}
