@@ -108,8 +108,8 @@ export default function Highlights() {
   const current = useRef<ReturnType<typeof animateReel> | null>(null);
   const token = useRef(0);
   const [paused, setPaused] = useState(false);
-  const [gallery, setGallery] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  const [request, setRequest] = useState<{ id: number; manual: boolean; reduced: boolean }>();
+  const gallery = request?.reduced;
   const close = useCallback(() => {
     token.current++;
     if (current.current) {
@@ -128,20 +128,17 @@ export default function Highlights() {
     if (!manual && (reduced || location.hash || scrollY > 5 || document.hidden ||
       (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData)) return;
 
-    const id = ++token.current;
-    const started = performance.now();
-    setLoaded(true);
-    setGallery(reduced);
-    requestAnimationFrame(async () => {
-      if (token.current !== id) return;
-      const images = Array.from(stage.querySelectorAll("img"));
-      const ready = Promise.all(images.map(img => img.decode().catch(() => null)));
-      if (!manual) {
-        await Promise.race([ready, new Promise(resolve => setTimeout(resolve, 1150))]);
-        if (token.current !== id || location.hash || scrollY > 5 || document.hidden ||
-          performance.now() - started > 1200 || images.some(img => !img.naturalWidth)) return;
-      }
-      if (stage.open) return;
+    setRequest({ id: ++token.current, manual, reduced });
+  }, []);
+
+  // React may defer the first render. Only measure the photos after they are in the dialog.
+  useEffect(() => {
+    if (!request) return;
+    const stage = dialog.current!;
+    const { id, manual, reduced } = request;
+    const start = () => {
+      if (id !== token.current || stage.open || document.hidden) return;
+      if (!manual && (location.hash || scrollY > 5)) return;
       stage.showModal();
       stage.scrollTop = 0;
       if (reduced) return;
@@ -151,8 +148,17 @@ export default function Highlights() {
       } catch {
         close();
       }
-    });
-  }, [close]);
+    };
+    // The first print is the only blocking asset. The other six load in parallel.
+    const first = stage.querySelector("img")!;
+    const timer = window.setTimeout(() => {
+      if (manual) start();
+      else if (!stage.open && token.current === id) token.current++;
+    }, manual ? 450 : 1400);
+    if (reduced || (first.complete && first.naturalWidth)) start();
+    else first.decode().then(start, () => { if (manual) start(); });
+    return () => clearTimeout(timer);
+  }, [request, close]);
 
   useEffect(() => {
     const stage = dialog.current!;
@@ -224,11 +230,11 @@ export default function Highlights() {
           </span>
           <span className={styles.byline}>AI Engineer &amp; Product Lead, HP &nbsp;·&nbsp; Founder, miQ</span>
         </div>
-        {loaded && shots.map((shot, i) => (
+        {request && shots.map((shot, i) => (
           <article key={shot.file} className={styles.print}>
             <a href={"#" + shot.target} onClick={close} tabIndex={gallery ? 0 : -1}>
               <div className={styles.photo}>
-                <Image src={`/photos/reel-${shot.file}.jpg`} alt="" unoptimized loading="eager" fill />
+                <Image src={`/photos/reel-${shot.file}.jpg`} alt="" unoptimized loading="eager" fetchPriority={i < 2 ? "high" : "auto"} fill />
                 {shot.target === "acting" && <FestivalMark />}
               </div>
               <footer>
