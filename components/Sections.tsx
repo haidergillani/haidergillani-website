@@ -144,7 +144,17 @@ export function Background() {
                   <p className="font-display text-[18px] leading-snug">{e.school}</p>
                   <span className="tabular font-mono text-[12px] text-ink-faint">{e.year}</span>
                 </div>
-                <p className="mt-1 text-[15px] leading-relaxed text-ink-muted">{e.detail}</p>
+                <p className="mt-1 text-[15px] leading-relaxed text-ink-muted">
+                  {e.detail}
+                  {e.orgId === "minerva" && (
+                    <>
+                      {" "}
+                      <a href={profile.minervaInterview.url} className="link" target="_blank" rel="noopener noreferrer">
+                        Read my Minerva interview
+                      </a>
+                    </>
+                  )}
+                </p>
               </div>
             </li>
           ))}
@@ -170,11 +180,14 @@ export function Contact() {
           <a href={profile.resume} download className="link">
             Download résumé (PDF)
           </a>
-          <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="link">
+          <a href={profile.links.linkedin} target="_blank" rel="me noopener noreferrer" className="link">
             LinkedIn
           </a>
-          <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="link">
+          <a href={profile.links.github} target="_blank" rel="me noopener noreferrer" className="link">
             GitHub
+          </a>
+          <a href={profile.links.instagram} target="_blank" rel="me noopener noreferrer" className="link">
+            Instagram
           </a>
         </p>
       </div>
