@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Atlas from "@/components/Atlas";
+import Highlights from "@/components/Highlights";
 import Header from "@/components/Header";
 import OrgLogo from "@/components/OrgLogo";
-import { Background, Contact, Projects, Work } from "@/components/Sections";
+import { Acting, Background, Contact, Projects, Work } from "@/components/Sections";
 import { profile } from "@/lib/data";
 
 export default function Home() {
@@ -15,7 +16,7 @@ export default function Home() {
           <div>
             <h1
               id="hero-name"
-              className="font-display text-[46px] leading-[0.95] tracking-[-0.025em] sm:text-[72px]"
+              className="w-fit font-display text-[46px] leading-[0.95] tracking-[-0.025em] sm:text-[72px]"
             >
               {profile.name}
             </h1>
@@ -30,6 +31,7 @@ export default function Home() {
             <p className="mt-8 max-w-[34rem] text-[17px] leading-relaxed text-ink-muted sm:text-[18px]">
               {profile.intro}
             </p>
+            <Highlights />
           </div>
           <figure className="md:w-[18rem] lg:w-[20rem]">
             <div className="border border-ink/20 bg-plate p-1.5 outline outline-1 outline-offset-[5px] outline-ink/10">
@@ -48,8 +50,9 @@ export default function Home() {
 
         <Atlas />
         <Work />
-        <Projects />
         <Background />
+        <Acting />
+        <Projects />
         <Contact />
       </main>
 

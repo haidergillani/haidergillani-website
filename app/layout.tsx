@@ -165,7 +165,7 @@ const jsonLd = {
       name: title,
       description: profile.description,
       mainEntity: { "@id": personId },
-      relatedLink: [profile.minervaInterview.url, profile.dosti.team, profile.dosti.agenda, profile.dosti.recording],
+      relatedLink: [profile.minervaInterview.url, profile.dosti.team, profile.dosti.recording, "https://www.youtube.com/watch?v=xrlT1ovdz9I"],
       primaryImageOfPage: {
         "@type": "ImageObject",
         contentUrl: portraitUrl,
