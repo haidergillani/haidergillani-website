@@ -45,17 +45,22 @@ export function Work() {
 }
 
 function WorkEntry({ role: r }: { role: Role }) {
+  const isHP = r.id === "hp";
+  const layout = isHP
+    ? "grid-cols-2 gap-5 md:grid-cols-[10rem_1fr_11rem] md:grid-rows-[auto_1fr_auto] md:gap-x-7 lg:grid-cols-[13rem_1fr_14rem] lg:gap-x-10"
+    : "gap-4 md:grid-cols-[13rem_1fr] md:gap-10";
+
   return (
     <li
       id={`role-${r.id}`}
-      className="grid scroll-mt-20 gap-4 border-b border-ink/10 py-9 md:grid-cols-[13rem_1fr] md:gap-10 [&:target_h3]:text-pine"
+      className={`grid scroll-mt-20 border-b border-ink/10 py-9 [&:target_h3]:text-pine ${layout}`}
     >
-      <div className="tabular font-mono text-[12px] leading-5 md:pt-1.5">
+      <div className={`tabular font-mono text-[12px] leading-5 md:pt-1.5 ${isHP ? "col-span-full md:col-span-1" : ""}`}>
         <p className="text-ink">{r.period}</p>
         <p className="text-ink-faint">{r.place}</p>
       </div>
-      <div className="lg:flex lg:items-start lg:gap-12">
-        <div className="max-w-prose">
+      <div className={isHP ? "contents" : "lg:flex lg:items-start lg:gap-12"}>
+        <div className={isHP ? "col-span-full max-w-prose md:col-span-1 md:row-span-2" : "max-w-prose"}>
           <div className="flex items-center gap-4">
             <OrgLogo id={r.orgId} size={44} />
             <div className="min-w-0">
@@ -73,8 +78,11 @@ function WorkEntry({ role: r }: { role: Role }) {
           </div>
           <p className="mt-4 text-[16px] leading-[1.7]">{r.body}</p>
         </div>
+        {isHP && <HPImpact />}
         {r.photo && (
-          <figure className="mx-auto mt-6 w-full max-w-[16rem] shrink-0 lg:mx-0 lg:mt-1 lg:w-56">
+          <figure className={isHP
+            ? "w-full max-w-[14rem] self-center justify-self-end md:col-start-3 md:row-span-2 md:row-start-1 md:self-start md:pt-1"
+            : "mx-auto mt-6 w-full max-w-[16rem] shrink-0 lg:mx-0 lg:mt-1 lg:w-56"}>
             <div className="border border-ink/20 bg-plate p-1">
               <Image
                 src={r.photo.src}
@@ -93,7 +101,103 @@ function WorkEntry({ role: r }: { role: Role }) {
           </figure>
         )}
       </div>
+      {isHP && <HPLaunches />}
     </li>
+  );
+}
+
+function HPImpact() {
+  return (
+    <dl className="flex flex-col justify-center gap-4 md:col-start-1 md:row-start-2 md:justify-start md:gap-5">
+      {[
+        ["100M+", "scans processed"],
+        ["~1M", "monthly small-business users"],
+        ["50%", "less time per scan"],
+      ].map(([value, label]) => (
+        <div key={label} className="flex flex-col-reverse gap-1">
+          <dt className="max-w-[10rem] text-[13px] leading-snug text-ink-muted">{label}</dt>
+          <dd className="font-display text-[28px] leading-none tracking-tight text-pine lg:text-[34px]">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+const hpLaunches = [
+  {
+    title: "HP AI for printers",
+    text: "For the first HP AI launch in printing, I shipped two tools that clean up scans and turn documents into email summaries.",
+    href: "https://www.hp.com/hp_ai",
+    action: "Explore HP AI",
+    image: "/photos/hp-ai-scan.jpg",
+    framing: "object-cover object-[50%_66%] motion-safe:group-hover:scale-[1.04]",
+  },
+  {
+    title: "HP AI Pro Bundle",
+    text: "I created the paid bundle for offices, pairing Precise Scan in the HP app with Scan to Email Summary on the printer.",
+    href: "https://start.hp.com/us/en/ai-solutions/office",
+    action: "See the full bundle",
+    image: "/photos/hp-ai-pro.jpg",
+    framing: "object-contain scale-110 motion-safe:group-hover:scale-[1.14]",
+  },
+  {
+    title: "HP × Real Madrid",
+    text: "For our ad with Real Madrid, I led development of the featured HP tool and planned how to demonstrate it on screen.",
+    href: "https://www.instagram.com/p/DU50wGJiOT4/",
+    action: "Watch the ad",
+    image: "/photos/hp-real-madrid.jpg",
+    framing: "object-cover motion-safe:group-hover:scale-[1.04]",
+    video: true,
+  },
+];
+
+function HPLaunches() {
+  return (
+    <div className="col-span-full mt-3">
+      <p className="mb-5 flex items-center gap-4 font-mono text-[12px] uppercase tracking-[0.12em] text-pine after:h-px after:flex-1 after:bg-ink/15">
+        What I launched at HP
+      </p>
+      <ul className="grid gap-9 md:grid-cols-3 md:gap-5 lg:gap-8">
+        {hpLaunches.map((launch) => (
+          <li key={launch.href}>
+            <a
+              href={launch.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full flex-col"
+            >
+              <div className="border border-ink/20 bg-plate p-1 transition-colors group-hover:border-pine group-focus-visible:border-pine">
+                <div className="relative aspect-[8/5] overflow-hidden bg-white">
+                  <Image
+                    fill
+                    alt=""
+                    src={launch.image}
+                    sizes="(min-width: 1152px) 338px, (min-width: 768px) 31vw, 100vw"
+                    className={`${launch.framing} motion-safe:transition-transform motion-safe:duration-500`}
+                  />
+                  {launch.video && (
+                    <span aria-hidden="true" className="absolute bottom-3 left-3 flex items-center gap-1.5 font-mono text-[12px] text-white">
+                      <svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor">
+                        <path d="M2 1v10l9-5z" />
+                      </svg>
+                      1:00
+                    </span>
+                  )}
+                </div>
+              </div>
+              <h4 className="mt-4 font-display text-[21px] leading-tight group-hover:text-pine lg:text-[24px]">
+                {launch.title}
+              </h4>
+              <p className="mb-4 mt-2 text-[15px] leading-relaxed text-ink-muted">{launch.text}</p>
+              <span className="mt-auto text-[14px] font-medium text-pine">
+                <span className="link group-hover:decoration-pine">{launch.action}</span>{" "}
+                <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
