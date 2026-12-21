@@ -29,26 +29,31 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur-md supports-[backdrop-filter]:bg-paper/75">
       <div className="mx-auto flex h-14 max-w-plate items-center justify-between gap-2 px-3 min-[400px]:px-4 sm:gap-3 sm:px-6 md:gap-6">
-        <a
-          href="#top"
-          className="relative flex min-w-0 items-center"
-          aria-label={`${profile.name}, back to top`}
-        >
-          <span
+        <div className="relative flex min-w-0 items-center">
+          <a
+            href="#top"
+            aria-label={`${profile.name}, back to top`}
             className={`min-[355px]:whitespace-nowrap font-display text-[14px] min-[430px]:text-[18px] leading-none transition-all duration-300 ${
-              showName ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"
+              showName ? "translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0"
             }`}
           >
             {profile.name}
-          </span>
-          <span
-            className={`absolute left-0 hidden whitespace-nowrap font-mono text-[12px] text-ink-muted transition-opacity duration-300 min-[920px]:block ${
-              showName ? "opacity-0" : "opacity-100"
+          </a>
+          <div
+            className={`absolute left-0 hidden items-center gap-2 whitespace-nowrap font-mono text-[12px] text-ink-muted transition-opacity duration-300 min-[920px]:flex ${
+              showName ? "invisible opacity-0" : "opacity-100"
             }`}
           >
-            {profile.now.map((n) => n.label).join("  ·  ")}
-          </span>
-        </a>
+            {profile.now.map((role, i) => (
+              <span key={role.orgId}>
+                {i > 0 && <span aria-hidden="true" className="mr-2">·</span>}
+                <a href={role.url} target="_blank" rel="noopener noreferrer" className="no-underline hover:text-pine">
+                  {role.label}
+                </a>
+              </span>
+            ))}
+          </div>
+        </div>
         <nav aria-label="Sections" className="flex items-center gap-2 text-[12px] min-[400px]:gap-3 min-[400px]:text-[14px] sm:gap-3 md:gap-6">
           {nav.map((n) => (
             <a

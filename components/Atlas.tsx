@@ -9,7 +9,7 @@ import {
   project,
   projectToPercent,
 } from "@/lib/geo";
-import { orgs, places, roles, type OrgId, type Place, type Role } from "@/lib/data";
+import { orgs, places, roles, visits, type OrgId, type Place, type Role } from "@/lib/data";
 import OrgLogo from "./OrgLogo";
 
 const OCEANS: { name: string; coords: [number, number] }[] = [
@@ -26,14 +26,26 @@ for (const r of roles) {
   rolesByPlace.set(r.placeId, [...(rolesByPlace.get(r.placeId) ?? []), r]);
 }
 
-const countryCount = new Set(places.map((p) => p.country)).size;
-const visited = new Set(places.map((p) => p.countryCode));
-
-// Land tones: countries I've lived in are a shade deeper; the one under the
-// pointer turns sage, a quiet tint of the pine accent.
-const LAND = "#EFE9DB";
-const LAND_VISITED = "#D2BC8E";
+const LAND = "#F0EBDD";
 const LAND_ACTIVE = "#A9BBA3";
+const shades = {
+  worked: { label: "Worked", color: "#C09350" },
+  lived: { label: "Lived", color: "#DCB97D" },
+  visited: { label: "Visited", color: "#EBD5AE" },
+};
+
+// Each country gets its strongest connection, even when it has several pins.
+const countries = new Map<string, { name: string; shade: typeof shades[keyof typeof shades] }>();
+for (const v of visits) {
+  countries.set(v.countryCode, { name: v.country, shade: shades.visited });
+}
+for (const p of places) {
+  if (countries.get(p.countryCode)?.shade === shades.worked) continue;
+  countries.set(p.countryCode, {
+    name: p.country,
+    shade: rolesByPlace.has(p.id) ? shades.worked : shades.lived,
+  });
+}
 
 type Pin = Place & { left: number; top: number };
 
@@ -99,10 +111,10 @@ export default function Atlas() {
   return (
     <section
       id="map"
-      aria-label="Map of places lived and worked"
-      className="mx-auto max-w-plate px-4 sm:px-6"
+      aria-label="Map of countries where I’ve worked, lived or visited"
+      className="mx-auto max-w-plate scroll-mt-20 px-4 sm:px-6"
     >
-      <figure>
+      <figure className="relative">
         <div
           ref={plateRef}
           className="relative border border-ink/25 bg-plate outline outline-1 outline-offset-[5px] outline-ink/10"
@@ -135,20 +147,19 @@ export default function Atlas() {
               ))}
             </g>
             <g stroke="#CBBD9C" strokeWidth={0.5} strokeLinejoin="round">
-              {countryPaths.map((c, i) => (
-                <path
-                  key={i}
-                  d={c.d}
-                  fill={
-                    c.id === activePin?.countryCode
-                      ? LAND_ACTIVE
-                      : visited.has(c.id)
-                        ? LAND_VISITED
-                        : LAND
-                  }
-                  className="transition-[fill] duration-300"
-                />
-              ))}
+              {countryPaths.map((c, i) => {
+                const country = countries.get(c.id);
+                return (
+                  <path
+                    key={i}
+                    d={c.d}
+                    fill={c.id === activePin?.countryCode ? LAND_ACTIVE : country?.shade.color ?? LAND}
+                    className="transition-[fill] duration-300"
+                  >
+                    {country && <title>{`${country.name} · ${country.shade.label}`}</title>}
+                  </path>
+                );
+              })}
             </g>
             <g
               className="font-display"
@@ -184,23 +195,6 @@ export default function Atlas() {
             />
           ))}
 
-          <div className="absolute bottom-[7%] left-[2.5%] hidden border border-ink/25 bg-plate/95 px-4 py-3 outline outline-1 outline-offset-[3px] outline-ink/15 md:block">
-            <p className="font-display text-[15px] italic leading-tight">
-              Places lived and worked
-            </p>
-            <p className="tabular mt-1 font-mono text-[11px] text-ink-muted">
-              2021 – 2026 · {places.length} places · {countryCount} countries
-            </p>
-            <p className="mt-2.5 flex items-center gap-2 text-[12px] text-ink-muted">
-              <span className="h-2.5 w-2.5 rounded-full bg-pine ring-2 ring-plate" />
-              Hover over a city to see what I did there
-            </p>
-            <p className="mt-1.5 flex items-center gap-2 text-[12px] text-ink-muted">
-              <span className="h-2.5 w-2.5 border border-[#CBBD9C]" style={{ background: LAND_VISITED }} />
-              Countries I&apos;ve lived in
-            </p>
-          </div>
-
           {activePin && (
             <div
               role="dialog"
@@ -228,8 +222,26 @@ export default function Atlas() {
           )}
         </div>
 
-        <figcaption className="mt-4 font-mono text-[11px] text-ink-faint md:hidden">
-          Every place I've lived and worked since 2021. Tap a city, or pick one from the list below.
+        <figcaption className="mt-5 text-ink-muted md:absolute md:bottom-[6%] md:left-[2.5%] md:mt-0 md:border md:border-ink/25 md:bg-plate/95 md:px-4 md:py-3 md:outline md:outline-1 md:outline-offset-[3px] md:outline-ink/15">
+          <p className="font-display text-[16px] italic leading-tight text-ink">
+            {countries.size} countries · {places.length} cities
+          </p>
+          <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
+            {Object.values(shades).map((shade) => (
+              <li key={shade.label} className="flex items-center gap-1.5">
+                <span className="size-3 border border-ink/15" style={{ backgroundColor: shade.color }} />
+                {shade.label}
+                <span className="sr-only">
+                  {Array.from(countries.values()).filter((c) => c.shade === shade).map((c) => c.name).join(", ")}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 flex items-center gap-2 text-[12px]">
+            <span className="size-2.5 rounded-full bg-pine" />
+            <span className="hidden md:inline">Hover or tap a city to explore</span>
+            <span className="md:hidden">Tap a city on the map or in the list below.</span>
+          </p>
         </figcaption>
       </figure>
 
