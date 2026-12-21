@@ -222,7 +222,7 @@ export default function Atlas() {
           )}
         </div>
 
-        <figcaption className="mt-5 text-ink-muted md:absolute md:bottom-[6%] md:left-[2.5%] md:mt-0 md:border md:border-ink/25 md:bg-plate/95 md:px-4 md:py-3 md:outline md:outline-1 md:outline-offset-[3px] md:outline-ink/15">
+        <figcaption className="mt-5 text-ink-muted lg:absolute lg:bottom-[6%] lg:left-[2.5%] lg:mt-0 lg:border lg:border-ink/25 lg:bg-plate/95 lg:px-4 lg:py-3 lg:outline lg:outline-1 lg:outline-offset-[3px] lg:outline-ink/15">
           <p className="font-display text-[16px] italic leading-tight text-ink">
             {countries.size} countries · {places.length} cities
           </p>
