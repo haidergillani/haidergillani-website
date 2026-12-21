@@ -12,7 +12,7 @@ export default function Home() {
       <Header />
 
       <main id="top" className="scroll-mt-20">
-        <section className="mx-auto grid max-w-plate gap-10 px-4 pb-14 pt-12 sm:px-6 md:grid-cols-[1fr_auto] md:items-end md:gap-16 md:pt-20">
+        <section className="mx-auto grid max-w-plate gap-10 px-4 pb-14 pt-6 sm:px-6 md:grid-cols-[1fr_auto] md:items-end md:gap-16 md:pt-9">
           <div>
             <h1
               id="hero-name"
