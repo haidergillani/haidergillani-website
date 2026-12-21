@@ -104,7 +104,7 @@ export const roles: Role[] = [
     period: "2024 – now",
     place: "Vancouver, WA",
     placeId: "vancouver",
-    body: "I led engineering and product for Precise Scan and Scan to Email Summary, from the first prototypes through customer testing and the U.S. launch. We also built a searchable knowledge base so customers can ask questions about the documents they scan. We used Claude, TensorFlow and AWS Bedrock to route documents and extract the information inside them.",
+    body: "Launched the first HP AI features of Scan to Email Summary and Precise Scan. I worked on initial ideation, first prototypes, customer testing and the U.S. launch. AI powered workflows intelligently route documents and extract key information. Making work easier, faster, and better.",
     photo: {
       src: "/photos/ces-hp.jpg",
       width: 1200,
