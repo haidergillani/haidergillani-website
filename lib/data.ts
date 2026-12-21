@@ -96,6 +96,24 @@ export type Role = {
 /** Current roles first, then by end date. */
 export const roles: Role[] = [
   {
+    id: "hp",
+    orgId: "hp",
+    org: "HP",
+    url: "https://www.hp.com/hp_ai",
+    title: "AI Engineer & Product Lead, HP AI",
+    period: "2024 – now",
+    place: "Vancouver, WA",
+    placeId: "vancouver",
+    body: "I led engineering and product for Precise Scan and Scan to Email Summary, from the first prototypes through customer testing and the U.S. launch. We also built a searchable knowledge base so customers can ask questions about the documents they scan. We used Claude, TensorFlow and AWS Bedrock to route documents and extract the information inside them.",
+    photo: {
+      src: "/photos/ces-hp.jpg",
+      width: 1200,
+      height: 1600,
+      alt: "Haider Gillani beside a large HP logo at CES, holding his HP staff badge",
+      caption: "At CES with HP, Las Vegas",
+    },
+  },
+  {
     id: "miq",
     orgId: "miq",
     org: "miQ",
@@ -111,24 +129,6 @@ export const roles: Role[] = [
       height: 1600,
       alt: "Haider Gillani pointing to the Shark Tank sign at CES",
       caption: "Shark Tank at CES, Las Vegas",
-    },
-  },
-  {
-    id: "hp",
-    orgId: "hp",
-    org: "HP",
-    url: "https://www.hp.com/hp_ai",
-    title: "AI Engineer & Product Lead, HP AI",
-    period: "2024 – now",
-    place: "Vancouver, WA",
-    placeId: "vancouver",
-    body: "I shipped HP's first two HP AI features, Precise Scan and Scan to Email Summary, and owned them end to end as engineer and technical PM: the first prototype, the customer testing, the US launch. I also created the HP AI subscription bundle. It now reaches about a million small-business users a month, has processed more than 100 million scans, and has cut the time a scan takes in half. Underneath it sits a knowledge base of customers' scanned documents that they can ask questions of, with routing and data extraction built on Claude, TensorFlow and AWS Bedrock.",
-    photo: {
-      src: "/photos/ces-hp.jpg",
-      width: 1200,
-      height: 1600,
-      alt: "Haider Gillani beside a large HP logo at CES, holding his HP staff badge",
-      caption: "At CES with HP, Las Vegas",
     },
   },
   {
