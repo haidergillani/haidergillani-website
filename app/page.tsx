@@ -22,15 +22,24 @@ export default function Home() {
             </h1>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3" aria-label="Current roles">
               {profile.now.map((n) => (
-                <li key={n.label} className="flex items-center gap-2.5 text-[14px] text-ink">
-                  <OrgLogo id={n.orgId} size={26} />
-                  {n.label}
+                <li key={n.orgId}>
+                  <a
+                    href={n.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2.5 text-[14px] text-ink no-underline transition-colors hover:text-pine"
+                  >
+                    <OrgLogo id={n.orgId} size={26} />
+                    {n.label}
+                  </a>
                 </li>
               ))}
             </ul>
-            <p className="mt-8 max-w-[34rem] text-[17px] leading-relaxed text-ink-muted sm:text-[18px]">
-              {profile.intro}
-            </p>
+            <div className="mt-8 max-w-[34rem] space-y-4 text-[17px] leading-relaxed text-ink-muted sm:text-[18px]">
+              {profile.intro.split("\n\n").map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
             <Highlights />
           </div>
           <figure className="md:w-[18rem] lg:w-[20rem]">
