@@ -47,7 +47,7 @@ export function Work() {
 function WorkEntry({ role: r }: { role: Role }) {
   const isHP = r.id === "hp";
   const layout = isHP
-    ? "grid-cols-2 gap-5 md:grid-cols-[10rem_1fr_11rem] md:grid-rows-[auto_1fr_auto] md:gap-x-7 lg:grid-cols-[13rem_1fr_14rem] lg:gap-x-10"
+    ? "gap-4 sm:grid-cols-[1fr_11rem] sm:gap-x-7 lg:grid-cols-[13rem_1fr_14rem] lg:gap-x-10"
     : "gap-4 md:grid-cols-[13rem_1fr] md:gap-10";
 
   return (
@@ -55,12 +55,12 @@ function WorkEntry({ role: r }: { role: Role }) {
       id={`role-${r.id}`}
       className={`grid scroll-mt-20 border-b border-ink/10 py-9 [&:target_h3]:text-pine ${layout}`}
     >
-      <div className={`tabular font-mono text-[12px] leading-5 md:pt-1.5 ${isHP ? "col-span-full md:col-span-1" : ""}`}>
+      <div className={`tabular font-mono text-[12px] leading-5 md:pt-1.5 ${isHP ? "sm:col-start-1 sm:row-start-1" : ""}`}>
         <p className="text-ink">{r.period}</p>
         <p className="text-ink-faint">{r.place}</p>
       </div>
       <div className={isHP ? "contents" : "lg:flex lg:items-start lg:gap-12"}>
-        <div className={isHP ? "col-span-full max-w-prose md:col-span-1 md:row-span-2" : "max-w-prose"}>
+        <div className={isHP ? "max-w-prose sm:col-start-1 lg:col-start-2 lg:row-start-1" : "max-w-prose"}>
           <div className="flex items-center gap-4">
             <OrgLogo id={r.orgId} size={44} />
             <div className="min-w-0">
@@ -78,10 +78,9 @@ function WorkEntry({ role: r }: { role: Role }) {
           </div>
           <p className="mt-4 text-[16px] leading-[1.7]">{r.body}</p>
         </div>
-        {isHP && <HPImpact />}
         {r.photo && (
           <figure className={isHP
-            ? "w-full max-w-[14rem] self-center justify-self-end md:col-start-3 md:row-span-2 md:row-start-1 md:self-start md:pt-1"
+            ? "w-full max-w-[14rem] justify-self-center sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:pt-1 lg:col-start-3 lg:row-span-1"
             : "mx-auto mt-6 w-full max-w-[16rem] shrink-0 lg:mx-0 lg:mt-1 lg:w-56"}>
             <div className="border border-ink/20 bg-plate p-1">
               <Image
@@ -106,46 +105,32 @@ function WorkEntry({ role: r }: { role: Role }) {
   );
 }
 
-function HPImpact() {
-  return (
-    <dl className="flex flex-col justify-center gap-4 md:col-start-1 md:row-start-2 md:justify-start md:gap-5">
-      {[
-        ["100M+", "scans processed"],
-        ["~1M", "monthly small-business users"],
-        ["50%", "less time per scan"],
-      ].map(([value, label]) => (
-        <div key={label} className="flex flex-col-reverse gap-1">
-          <dt className="max-w-[10rem] text-[13px] leading-snug text-ink-muted">{label}</dt>
-          <dd className="font-display text-[28px] leading-none tracking-tight text-pine lg:text-[34px]">{value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 const hpLaunches = [
   {
-    title: "HP AI for printers",
-    text: "For the first HP AI launch in printing, I shipped two tools that clean up scans and turn documents into email summaries.",
+    title: "HP AI",
+    text: "We launched HP AI to redesign the future of work for small and medium-sized businesses across the U.S.",
     href: "https://www.hp.com/hp_ai",
     action: "Explore HP AI",
-    image: "/photos/hp-ai-scan.jpg",
-    framing: "object-cover object-[50%_66%] motion-safe:group-hover:scale-[1.04]",
+    image: "/photos/hp-ai-before-after.png",
+    alt: "HP AI turns four cluttered pages into a single printable recipe.",
+    framing: "object-contain scale-[1.12] motion-safe:group-hover:scale-[1.16]",
   },
   {
     title: "HP AI Pro Bundle",
-    text: "I created the paid bundle for offices, pairing Precise Scan in the HP app with Scan to Email Summary on the printer.",
+    text: "Bringing HP AI everywhere you work, from your phone and laptop to your printer!",
     href: "https://start.hp.com/us/en/ai-solutions/office",
     action: "See the full bundle",
-    image: "/photos/hp-ai-pro.jpg",
-    framing: "object-contain scale-110 motion-safe:group-hover:scale-[1.14]",
+    image: "/photos/hp-scan-to-email.png",
+    alt: "Scan to Email Summary creates a subject line, file name and summary for a scanned invoice.",
+    framing: "object-cover object-left origin-[6.5%_55%] scale-[1.43] motion-safe:group-hover:scale-[1.47]",
   },
   {
     title: "HP × Real Madrid",
-    text: "For our ad with Real Madrid, I led development of the featured HP tool and planned how to demonstrate it on screen.",
+    text: "Collaborated with Real Madrid to showcase HP AI in action.",
     href: "https://www.instagram.com/p/DU50wGJiOT4/",
     action: "Watch the ad",
     image: "/photos/hp-real-madrid.jpg",
+    alt: "",
     framing: "object-cover motion-safe:group-hover:scale-[1.04]",
     video: true,
   },
@@ -159,7 +144,7 @@ function HPLaunches() {
       </p>
       <ul className="grid gap-9 md:grid-cols-3 md:gap-5 lg:gap-8">
         {hpLaunches.map((launch) => (
-          <li key={launch.href}>
+          <li key={launch.href} className="relative">
             <a
               href={launch.href}
               target="_blank"
@@ -170,9 +155,10 @@ function HPLaunches() {
                 <div className="relative aspect-[8/5] overflow-hidden bg-white">
                   <Image
                     fill
-                    alt=""
+                    alt={launch.alt}
                     src={launch.image}
-                    sizes="(min-width: 1152px) 338px, (min-width: 768px) 31vw, 100vw"
+                    quality={90}
+                    sizes="(min-width: 1152px) 510px, (min-width: 768px) 48vw, 150vw"
                     className={`${launch.framing} motion-safe:transition-transform motion-safe:duration-500`}
                   />
                   {launch.video && (
@@ -194,6 +180,20 @@ function HPLaunches() {
                 <span aria-hidden="true">↗</span>
               </span>
             </a>
+            {!launch.video && (
+              <a
+                href={launch.image}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View full ${launch.title} screenshot in a new tab`}
+                title="View full screenshot"
+                className="absolute right-2 top-2 grid size-9 cursor-zoom-in place-items-center rounded-full border border-ink/15 bg-white/95 text-pine shadow-sm transition-colors hover:bg-pine hover:text-white"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7" />
+                </svg>
+              </a>
+            )}
           </li>
         ))}
       </ul>
