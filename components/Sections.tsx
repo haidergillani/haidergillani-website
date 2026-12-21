@@ -113,7 +113,7 @@ const hpLaunches = [
     action: "Explore HP AI",
     image: "/photos/hp-ai-before-after.png",
     alt: "HP AI turns four cluttered pages into a single printable recipe.",
-    framing: "object-contain scale-[1.12] motion-safe:group-hover:scale-[1.16]",
+    comparison: true,
   },
   {
     title: "HP AI Pro Bundle",
@@ -136,6 +136,67 @@ const hpLaunches = [
   },
 ];
 
+// Page bounds in the original 1324 × 1078 screenshot. All five windows
+// share one image request. The expand link still opens the complete original.
+const recipeSheets = [
+  { x: 134, y: 341, width: 211, height: 274, left: 7, top: 9, tilt: "-rotate-[7deg]" },
+  { x: 356, y: 341, width: 211, height: 274, left: 24.6, top: 10, tilt: "rotate-[4deg]" },
+  { x: 134, y: 626, width: 211, height: 274, left: 8.4, top: 44, tilt: "rotate-[4deg]" },
+  { x: 356, y: 626, width: 211, height: 274, left: 25.6, top: 43, tilt: "-rotate-[5deg]" },
+  { x: 758, y: 202, width: 441, height: 570, left: 56.5, top: 8, tilt: "rotate-[3deg]" },
+];
+
+function PrintComparison({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div
+      role="img"
+      aria-label={alt}
+      className="absolute inset-0 isolate overflow-hidden bg-pine-deep [container-type:inline-size]"
+      style={{
+        backgroundImage: "radial-gradient(ellipse at 70% 0%, #528574, transparent 75%), linear-gradient(140deg, #326556, #102f29)",
+      }}
+    >
+      <div
+        className="absolute inset-0 opacity-[0.08]"
+        style={{
+          backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
+          backgroundSize: "6.25cqw 6.25cqw",
+        }}
+      />
+      {recipeSheets.map(({ x, y, width, height, left, top, tilt }) => (
+        <div
+          key={x + "-" + y}
+          className={`absolute overflow-hidden bg-white shadow-[0_0.4cqw_0.4cqw_#061d1a40,0.7cqw_1.8cqw_2.7cqw_#03171470] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:rotate-0 ${tilt}`}
+          style={{
+            left: `${left}%`,
+            top: `${top}%`,
+            width: `${width / 13.2}%`,
+            aspectRatio: `${width} / ${height}`,
+          }}
+        >
+          <Image
+            src={src}
+            alt=""
+            width={1324}
+            height={1078}
+            sizes="(min-width: 1152px) 338px, (min-width: 768px) 31vw, 100vw"
+            quality={94}
+            className="absolute max-w-none"
+            style={{ width: `${132400 / width}%`, left: `${-100 * x / width}%`, top: `${-100 * y / height}%` }}
+          />
+        </div>
+      ))}
+      <svg aria-hidden="true" viewBox="0 0 400 250" className="absolute inset-0 h-full w-full" fill="none" stroke="#f6da9b" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M172 114Q192 94 216 109M207 96L217 110L201 113" />
+      </svg>
+      <div className="absolute inset-x-0 bottom-[6%] font-display text-[length:5cqw] leading-none text-plate">
+        <span className="absolute bottom-0 left-[24%] -translate-x-1/2">Before</span>
+        <span className="absolute bottom-0 left-[73%] -translate-x-1/2 whitespace-nowrap">With HP AI</span>
+      </div>
+    </div>
+  );
+}
+
 function HPLaunches() {
   return (
     <div className="col-span-full mt-3">
@@ -153,14 +214,18 @@ function HPLaunches() {
             >
               <div className="border border-ink/20 bg-plate p-1 transition-colors group-hover:border-pine group-focus-visible:border-pine">
                 <div className="relative aspect-[8/5] overflow-hidden bg-white">
-                  <Image
-                    fill
-                    alt={launch.alt}
-                    src={launch.image}
-                    quality={90}
-                    sizes="(min-width: 1152px) 510px, (min-width: 768px) 48vw, 150vw"
-                    className={`${launch.framing} motion-safe:transition-transform motion-safe:duration-500`}
-                  />
+                  {launch.comparison ? (
+                    <PrintComparison src={launch.image} alt={launch.alt} />
+                  ) : (
+                    <Image
+                      fill
+                      alt={launch.alt}
+                      src={launch.image}
+                      quality={90}
+                      sizes="(min-width: 1152px) 510px, (min-width: 768px) 48vw, 150vw"
+                      className={`${launch.framing} motion-safe:transition-transform motion-safe:duration-500`}
+                    />
+                  )}
                   {launch.video && (
                     <span aria-hidden="true" className="absolute bottom-3 left-3 flex items-center gap-1.5 font-mono text-[12px] text-white">
                       <svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor">
