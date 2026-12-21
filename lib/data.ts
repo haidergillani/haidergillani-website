@@ -8,11 +8,11 @@ export const profile = {
   name: "Haider Gillani",
   role: "AI Engineer & Product Lead",
   now: [
-    { orgId: "hp", label: "AI Engineer & Product Lead, HP" },
-    { orgId: "miq", label: "Founder, miQ" },
+    { orgId: "hp", label: "AI Engineer & Product Lead, HP", url: "https://www.hp.com/hp_ai" },
+    { orgId: "miq", label: "Founder, miQ", url: "https://trymiq.com" },
   ] as const,
   intro:
-    "I'm an AI engineer from Pakistan. I lead AI engineering for HP's scanning products, and in the hours left over I'm building miQ, which turns the phones already in a room into its microphones. Minerva University kept me moving, to a new city every few months for four years, and in each one I went looking for real work. The map below is where that led.",
+    "I lead AI Solutions for HP's office scanning products. In the hours left over, I'm building miQ, which turns attendees' phones into mics for events and live Q&A sessions.\n\nAs an alum of Minerva University, I've lived and studied in six countries, focusing on AI & Machine Learning and Strategic Finance. The map below shows how this turned out.",
   description:
     "Haider Gillani is an AI engineer and product lead at HP, founder of miQ and a Minerva University graduate. He builds AI tools for printing and scanning.",
   email: "gillanibuilds@gmail.com",
@@ -340,6 +340,22 @@ export const places: Place[] = [
     index: "Kakao Ventures",
     orgs: ["minerva", "kakao"],
   },
+];
+
+/** Countries visited in addition to the countries with city pins above. */
+export const visits = [
+  { countryCode: "031", country: "Azerbaijan" },
+  { countryCode: "188", country: "Costa Rica" },
+  { countryCode: "203", country: "Czech Republic" },
+  { countryCode: "364", country: "Iran" },
+  { countryCode: "368", country: "Iraq" },
+  { countryCode: "392", country: "Japan" },
+  { countryCode: "616", country: "Poland" },
+  { countryCode: "372", country: "Republic of Ireland" },
+  { countryCode: "682", country: "Saudi Arabia" },
+  { countryCode: "764", country: "Thailand" },
+  { countryCode: "792", country: "Turkey" },
+  { countryCode: "784", country: "United Arab Emirates" },
 ];
 
 export type Project = {
