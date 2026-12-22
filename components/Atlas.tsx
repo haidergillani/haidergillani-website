@@ -27,25 +27,10 @@ for (const r of roles) {
 }
 
 const LAND = "#F0EBDD";
-const LAND_ACTIVE = "#A9BBA3";
-const shades = {
-  worked: { label: "Worked", color: "#C09350" },
-  lived: { label: "Lived", color: "#DCB97D" },
-  visited: { label: "Visited", color: "#EBD5AE" },
-};
-
-// Each country gets its strongest connection, even when it has several pins.
-const countries = new Map<string, { name: string; shade: typeof shades[keyof typeof shades] }>();
-for (const v of visits) {
-  countries.set(v.countryCode, { name: v.country, shade: shades.visited });
-}
-for (const p of places) {
-  if (countries.get(p.countryCode)?.shade === shades.worked) continue;
-  countries.set(p.countryCode, {
-    name: p.country,
-    shade: rolesByPlace.has(p.id) ? shades.worked : shades.lived,
-  });
-}
+const VISITED = "#94B6AC";
+const countries = new Map(
+  [...places, ...visits].map(({ countryCode, country }) => [countryCode, country])
+);
 
 type Pin = Place & { left: number; top: number };
 
@@ -111,7 +96,7 @@ export default function Atlas() {
   return (
     <section
       id="map"
-      aria-label="Map of countries where I’ve worked, lived or visited"
+      aria-label="Countries I’ve visited and cities where I’ve lived and worked"
       className="mx-auto max-w-plate scroll-mt-20 px-4 sm:px-6"
     >
       <figure className="relative">
@@ -153,10 +138,10 @@ export default function Atlas() {
                   <path
                     key={i}
                     d={c.d}
-                    fill={c.id === activePin?.countryCode ? LAND_ACTIVE : country?.shade.color ?? LAND}
-                    className="transition-[fill] duration-300"
+                    fill={country ? VISITED : LAND}
+                    stroke={country ? "#70988D" : undefined}
                   >
-                    {country && <title>{`${country.name} · ${country.shade.label}`}</title>}
+                    {country && <title>{country}</title>}
                   </path>
                 );
               })}
@@ -226,21 +211,14 @@ export default function Atlas() {
           <p className="font-display text-[16px] italic leading-tight text-ink">
             {countries.size} countries · {places.length} cities
           </p>
-          <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
-            {Object.values(shades).map((shade) => (
-              <li key={shade.label} className="flex items-center gap-1.5">
-                <span className="size-3 border border-ink/15" style={{ backgroundColor: shade.color }} />
-                {shade.label}
-                <span className="sr-only">
-                  {Array.from(countries.values()).filter((c) => c.shade === shade).map((c) => c.name).join(", ")}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2 flex items-center gap-2 text-[12px]">
-            <span className="size-2.5 rounded-full bg-pine" />
-            <span className="hidden md:inline">Hover or tap a city to explore</span>
-            <span className="md:hidden">Tap a city on the map or in the list below.</span>
+          <p className="sr-only">Countries visited include {Array.from(countries.values()).join(", ")}.</p>
+          <p className="mt-2 flex items-center gap-3 text-[13px] leading-5 lg:max-w-[15rem]">
+            <span aria-hidden="true" className="ml-1 size-3 shrink-0 rounded-full bg-pine ring-2 ring-plate shadow-[0_0_0_5px_rgba(35,87,74,0.14)]" />
+            <span>
+              <span className="hidden [@media(hover:hover)]:inline">Hover over</span>
+              <span className="[@media(hover:hover)]:hidden">Tap</span>{" "}
+              a green dot to see what I worked on in that city.
+            </span>
           </p>
         </figcaption>
       </figure>
